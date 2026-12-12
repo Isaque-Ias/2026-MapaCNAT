@@ -1,0 +1,232 @@
+/* ==========================================================================
+   modais.css: modal shell, forms and share modal
+   Colors, radii, shadows, font and buttons come from global.css.
+
+   Every rule here is scoped to .app-modal (the <dialog> that holds all modal
+   content). Nothing in this file matches an element outside a modal.
+
+   1. Modal shell
+   2. Forms (field look: global.css, section 5)
+   3. Buttons (layout only; look is in global.css, section 4)
+   4. Share modal
+   ========================================================================== */
+
+
+/* ==========================================================================
+   1. Modal shell
+   ========================================================================== */
+
+.app-modal {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+
+  width: fit-content;
+  min-width: 280px;
+  height: fit-content;
+  max-width: min(92vw, 480px);
+  max-height: calc(var(--app-height) * 0.9);   /* follows the browser bar on mobile */
+  overflow: hidden;
+
+  border: none;
+  border-radius: var(--radius-md);
+  padding: 0;
+  background: var(--white);
+  color: var(--gray-900);
+  box-shadow: var(--shadow-lg);
+
+  opacity: 0;
+  transform: translateY(16px) scale(0.98);
+  transition: opacity var(--duration-base) ease, transform var(--duration-base) ease;
+}
+
+.app-modal[data-size="sm"] { max-width: min(360px, 92vw); }
+.app-modal[data-size="md"] { max-width: min(480px, 92vw); }
+.app-modal[data-size="lg"] { max-width: min(720px, 92vw); }
+
+.app-modal.open {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.app-modal.closing {
+  opacity: 0;
+  transform: translateY(16px) scale(0.98);
+}
+
+.app-modal::backdrop {
+  background: rgba(0, 0, 0, 0);
+  transition: background var(--duration-base) ease-in-out;
+}
+
+.app-modal.open::backdrop {
+  background: var(--overlay);
+}
+
+.app-modal .app-modal-box {
+  display: flex;
+  flex-direction: column;
+  max-height: calc(var(--app-height) * 0.9);
+  padding: 24px;
+  box-sizing: border-box;
+}
+
+.app-modal .app-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-shrink: 0;
+  gap: 16px;
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--gray-100);
+}
+
+.app-modal .app-modal-title {
+  margin: 0;
+  font-size: 1.2em;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--gray-900);
+}
+
+/* circle look (size, hover, focus) is global.css, section 6: only the glyph size lives here */
+.app-modal .app-modal-close {
+  font-size: 1.5em;
+}
+
+.app-modal .app-modal-body {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+/* mobile: becomes a bottom sheet */
+@media (max-width: 700px) {
+  .app-modal,
+  .app-modal[data-size] {
+    inset: auto 0 0 0;
+    margin: 0;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    border-radius: var(--radius-md) var(--radius-md) 0 0;
+    transform: translateY(100%);
+    transition: transform var(--duration-base) ease, opacity var(--duration-base) ease;
+  }
+
+  .app-modal.open {
+    transform: translateY(0);
+  }
+
+  .app-modal.closing {
+    transform: translateY(100%);
+  }
+
+  .app-modal .app-modal-box {
+    padding: 20px 16px calc(20px + var(--safe-bottom));
+  }
+}
+
+
+/* ==========================================================================
+   2. Forms (field look: global.css, section 5)
+   ========================================================================== */
+
+.app-modal .modal-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* .form-group (label + input): global.css, section 5 */
+
+
+/* ==========================================================================
+   3. Buttons (layout only; look is in global.css, section 4)
+   ========================================================================== */
+
+/* spacing between adjacent buttons in a row */
+.app-modal .modal-button + .modal-button,
+.app-modal .modal-button + .modal-button-main,
+.app-modal .modal-button-main + .modal-button,
+.app-modal .modal-button-main + .modal-button-main {
+  margin-left: 10px;
+}
+
+
+/* ==========================================================================
+   4. Share modal
+   ========================================================================== */
+
+.app-modal .share-social-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.app-modal .social-icon {
+  font-size: 22px;
+  line-height: 1;
+}
+
+/* the pill box encloses the Copy button, so the button is a bit smaller */
+.app-modal .share-link-box {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 4px 4px 16px;
+  border: 1px solid var(--gray-300);
+  border-radius: var(--radius-pill);
+  background: var(--gray-50);
+}
+
+.app-modal .share-link-box input {
+  flex: 1;
+  min-width: 0;   /* keeps the flex input from overflowing the box */
+  border: none;
+  outline: none;
+  background: transparent;
+  font-size: 0.9em;
+  color: var(--gray-700);
+  text-overflow: ellipsis;
+}
+
+.app-modal .btn-copy {
+  padding: 8px 18px;
+  font-size: 0.85rem;
+  white-space: nowrap;
+}
+
+.app-modal .btn-copy.copied {
+  background-color: var(--dark-green-hover);
+  border-color: var(--dark-green-hover);
+}
+
+.app-modal .modal-text {
+  margin-bottom: 20px;
+  line-height: 1.5;
+  color: var(--gray-700);
+}
+
+.app-modal .modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.app-modal .modal-ticket {
+    max-width: 200px;
+    padding: 3px 10px;
+    overflow: hidden;
+    border: none;
+    border-radius: var(--radius-pill);
+    background: var(--gray-100);
+    color: var(--gray-700);
+    font-size: 0.78rem;
+    font-weight: 700;
+    line-height: 1.3;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    transition: background-color var(--duration-fast), color var(--duration-fast);
+}
